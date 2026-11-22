@@ -466,4 +466,29 @@ module.exports = function testTypeProvider ({ Format, Type, TypeBoxValidatorComp
     assert.strictEqual(res.json().limit, 10)
     assert.strictEqual(res.json().offset, 20)
   })
+
+  test('should safely handle schema references with $id: __proto__', async () => {
+    const ProtoSchema = Type.Object({
+      val: Type.String()
+    }, { $id: '__proto__' })
+
+    const app = Fastify().setValidatorCompiler(createTypeBoxValidatorCompiler({
+      references: [ProtoSchema]
+    }))
+
+    app.post('/proto', {
+      schema: {
+        body: Type.Ref('__proto__')
+      }
+    }, (req, reply) => reply.send(req.body))
+
+    const res = await app.inject({
+      method: 'POST',
+      url: '/proto',
+      payload: { val: 'safe' }
+    })
+
+    assert.strictEqual(res.statusCode, 200)
+    assert.strictEqual(res.json().val, 'safe')
+  })
 }

@@ -92,7 +92,7 @@ export interface TypeBoxValidatorCompilerOptions {
 function resolveContext (references?: TSchema[] | Record<string, TSchema>): Record<string, TSchema> | undefined {
   if (!references) return undefined
   if (Array.isArray(references)) {
-    const context: Record<string, TSchema> = {}
+    const context: Record<string, TSchema> = Object.create(null)
     for (const schema of references) {
       if (typeof schema === 'object' && schema !== null && '$id' in schema && typeof schema.$id === 'string') {
         context[schema.$id] = schema

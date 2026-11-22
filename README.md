@@ -239,7 +239,7 @@ const Address = Type.Object({
 
 const User = Type.Object({
   name: Type.String(),
-  address: Type.Ref(Address)
+  address: Type.Ref('Address')
 })
 
 const fastify = Fastify().setValidatorCompiler(createTypeBoxValidatorCompiler({
