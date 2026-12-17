@@ -17,7 +17,8 @@ npm i @fastify/type-provider-typebox
 
 | Plugin version | Fastify version |
 | ---------------|-----------------|
-| `>=5.x`        | `^5.x`          |
+| `>=7.x`        | `^6.x`          |
+| `>=5.x <7.x`   | `^5.x`          |
 | `>=1.x <5.x`   | `^4.x`          |
 
 
